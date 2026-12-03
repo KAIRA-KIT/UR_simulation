@@ -1,0 +1,29 @@
+{
+  "name": "UR Simulation container",
+
+  "dockerComposeFile": "../compose.yaml",
+  "service": "ur_mujoco",
+  "workspaceFolder": "/home/ubuntu/UR_simulation",
+  "remoteUser": "ubuntu",
+
+  "initializeCommand": "xhost +local:docker || true",
+  "postCreateCommand": "bash -c 'source /opt/ros/jazzy/setup.bash && cd ros2_ws && colcon build --symlink-install'",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "redhat.vscode-xml",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "python.analysis.extraPaths": [
+          "/opt/ros/jazzy/lib/python3.12/site-packages",
+          "${containerWorkspaceFolder}/ros2_ws/src/ur_simulation"
+        ]
+      }
+    }
+  }
+}
