@@ -6,7 +6,7 @@ MuJoCo simulation of the Universal Robots UR10e and UR5e arms, controlled with R
 
 ![UR10e arm mounted on a table in the MuJoCo viewer](docs/images/ur10e_mujoco.png)
 
-Enter the container with **either** Docker Compose (steps 1–3) **or** the VS Code devcontainer. Then continue with step 4.
+Enter the container with **either** Docker Compose (steps 1–3, then continue with step 4) **or** the VS Code devcontainer (then continue with step 5, because it already builds the workspace).
 
 ### 1. Start the container
 
@@ -42,7 +42,7 @@ docker exec -it <container_name> zsh
 
 ### Alternative to steps 1–3: VS Code devcontainer
 
-Install the [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension, open the `UR_simulation` directory in VS Code and run **Dev Containers: Reopen in Container** from the command palette. This starts the container, runs `xhost` and builds the workspace.
+Install the [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension, open the `UR_simulation` directory in VS Code and run **Dev Containers: Reopen in Container** from the command palette. This starts the container, runs `xhost` and builds the workspace, so **skip step 4 and continue with step 5**. The build only runs when the container is created. After changing `CMakeLists.txt`, `package.xml` or the model files, or after adding files, repeat step 4 in a terminal inside the container.
 
 ### 4. Build the ROS 2 workspace
 
